@@ -1,0 +1,38 @@
+<table>
+    <caption>Lista de tareas</caption>
+    <thead>
+        <tr>
+            <th>Tarea</th>
+            <th>¿Es importante?</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngIf="tareas.length<1">
+            <td colspan="3" style="text-align: center;">
+                No hay tareas registradas
+            </td>
+        </tr>
+        <tr *ngFor="let tarea of tareas">
+            <td>{{tarea.descripcion}}</td>
+            <td>{{tarea.importante?'Si':'No'}}</td>
+            <td>
+                <button (click)="editar(tarea)">Editar</button>
+                <br/>
+                <button (click)="importante(tarea)">Marcar como {{tarea.importante?'no':''}} importante</button>
+                <br/>
+                <button (click)="eliminar(tarea.id)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3">
+                <button (click)="agregarNuevo()">Agregar nueva tarea</button>
+            </td>
+        </tr>
+    </tfoot>
+</table>
+<div *ngIf="mostrarForm">
+    <app-tareas-form [tarea]="tareaEditable" (guardado)="cargarTareas()"></app-tareas-form>
+</div>
